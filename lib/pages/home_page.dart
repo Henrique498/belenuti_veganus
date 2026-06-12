@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ class HomePage extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -100,6 +101,93 @@ class HomePage extends StatelessWidget {
           Text(
             diasRestantes,
             style: TextStyle(color: cor, fontSize: 12),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _marketplaceCard(String tag, String empresa, String nome, double avaliacao, int avaliacoesContagem, String preco, String urlImage) {
+    return Container(
+      width: 220,
+      margin: const EdgeInsets.only(right: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                child: Image.network(
+                  urlImage,
+                  height: 130,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Positioned(
+                top: 8,
+                left: 8,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.9),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    tag,
+                    style: const TextStyle(color: Color(0xFF1B4332)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(empresa, style: const TextStyle(color: Colors.grey, fontSize: 11)),
+                const SizedBox(height: 2),
+                Text(
+                  nome,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1F2937)),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Icon(Icons.star, color: Colors.amber, size: 16),
+                    const SizedBox(height: 4),
+                    Text(
+                      '$avaliacao',
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      '($avaliacoesContagem)',
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                  ],
+                ),
+                Text(
+                  preco,
+                  style: const TextStyle(color: Color(0xFF1B4332), fontWeight: FontWeight.bold, fontSize: 14),
+                ),
+              ],
+            ),
           )
         ],
       ),
@@ -226,7 +314,8 @@ class HomePage extends StatelessWidget {
                                 ),
                                 label: const Text('Ver receitas'),
                                 style: TextButton.styleFrom(
-                                  foregroundColor: Colors.white
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                                 ),
                               )
                             ],
@@ -247,7 +336,7 @@ class HomePage extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 crossAxisSpacing: 12,
                 mainAxisExtent: 12,
-                childAspectRatio: 1.5,
+                childAspectRatio: 1.3,
                 children: [
                   _statCard(Icons.people_outline, '48K+', 'Usuários ativos', const Color(0xFF1B4332)),
                   _statCard(Icons.menu_book_outlined, '2.300+', 'Receitas', const Color(0xff92400E)),
@@ -256,7 +345,68 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 28),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Destaques do marketplace',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+                  ),
+                  TextButton(
+                    onPressed: () {},
+                    child: const Row(
+                      children: [
+                        Text('Ver tudo', style: TextStyle(color: Color(0xFF2D6A4F))),
+                        Icon(Icons.chevron_right, color: Color(0xFF2D6A4F), size: 16),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 280,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.only(left: 16, bottom: 8),
+                children: [
+                  _marketplaceCard(
+                      'Vegano',
+                      'Raízes Orgânicas',
+                      'Bowl Mediterrâneo',
+                      4.9,
+                      128,
+                      'R\$ 34,90',
+                      'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500'
+                  ),
+                  _marketplaceCard(
+                    'Orgânico',
+                    'NaturaBio',
+                    'Smoothie Verde Power',
+                    4.7,
+                    93,
+                    'R\$ 18,50',
+                    'https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=500',
+                  ),
+                  _marketplaceCard(
+                    'Vegetariano',
+                    'GreenEats',
+                    'Salada Funcional',
+                    4.8,
+                    64,
+                    'R\$ 29,90',
+                      'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500',
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -340,6 +490,7 @@ class HomePage extends StatelessWidget {
       ),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
         selectedItemColor: Colors.grey,
         currentIndex: 0,
         items: const [
