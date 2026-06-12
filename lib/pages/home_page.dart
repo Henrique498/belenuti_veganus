@@ -1,6 +1,4 @@
-import 'dart:ffi';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
@@ -63,7 +61,7 @@ class HomePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                      titulo,
+                    titulo,
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   Text(
@@ -140,14 +138,14 @@ class HomePage extends StatelessWidget {
                 top: 8,
                 left: 8,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.9),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     tag,
-                    style: const TextStyle(color: Color(0xFF1B4332)),
+                    style: const TextStyle(color: Color(0xFF1B4332), fontSize: 11, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -166,25 +164,33 @@ class HomePage extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
+
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Icon(Icons.star, color: Colors.amber, size: 16),
-                    const SizedBox(height: 4),
-                    Text(
-                      '$avaliacao',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+
+                    Row(
+                      children: [
+                        const Icon(Icons.star, color: Colors.amber, size: 16),
+                        const SizedBox(width: 4),
+                        Text(
+                          '$avaliacao',
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+                        ),
+                        Text(
+                          ' ($avaliacoesContagem)',
+                          style: const TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                      ],
                     ),
+
                     Text(
-                      '($avaliacoesContagem)',
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      preco,
+                      style: const TextStyle(color: Color(0xFF1B4332), fontWeight: FontWeight.bold, fontSize: 14),
                     ),
                   ],
-                ),
-                Text(
-                  preco,
-                  style: const TextStyle(color: Color(0xFF1B4332), fontWeight: FontWeight.bold, fontSize: 14),
                 ),
               ],
             ),
@@ -229,7 +235,7 @@ class HomePage extends StatelessWidget {
             Container(
               margin: const EdgeInsets.all(16),
               child: ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(16),
+                borderRadius: BorderRadius.circular(16),
                 child: Stack(
                   children: [
                     Image.network(
@@ -266,7 +272,7 @@ class HomePage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Text(
-                              '🌿 Plataforma de alimentaçãp plant-based',
+                              '🌿 Plataforma de alimentação plant-based',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
@@ -335,7 +341,7 @@ class HomePage extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 crossAxisSpacing: 12,
-                mainAxisExtent: 12,
+                mainAxisSpacing: 12,
                 childAspectRatio: 1.3,
                 children: [
                   _statCard(Icons.people_outline, '48K+', 'Usuários ativos', const Color(0xFF1B4332)),
@@ -370,7 +376,7 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             SizedBox(
-              height: 280,
+              height: 240,
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.only(left: 16, bottom: 8),
@@ -400,7 +406,7 @@ class HomePage extends StatelessWidget {
                     4.8,
                     64,
                     'R\$ 29,90',
-                      'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500',
+                    'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500',
                   ),
                 ],
               ),
@@ -417,8 +423,8 @@ class HomePage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
-                        'Desafios ativos',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)
+                          'Desafios ativos',
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)
                       ),
                       TextButton(
                         onPressed: () {},
@@ -472,12 +478,12 @@ class HomePage extends StatelessWidget {
                       icon: const Icon(Icons.arrow_forward, size: 16),
                       label: const Text('Ver dashboard'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1B4332),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(24),
-                        )
+                          backgroundColor: const Color(0xFF1B4332),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(24),
+                          )
                       ),
                     ),
                   ],
@@ -491,7 +497,8 @@ class HomePage extends StatelessWidget {
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: Colors.grey,
+        selectedItemColor: const Color(0xFF1B4332),
+        unselectedItemColor: Colors.grey,
         currentIndex: 0,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Início'),
